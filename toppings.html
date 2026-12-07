@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Escolha seus ingredientes{% endblock %}
+
+{% block content %}
+
+<section class="intro">
+
+  <span class="tag">ETAPA 3 DE 3</span>
+
+  <h1>Qual ingrediente você deseja adicionar?</h1>
+
+  <p>
+    Sua pizza {{ pizza.name }} com
+    {{ dough.name }} está quase pronta!
+  </p>
+
+</section>
+
+<div class="cards">
+
+  {% for id, item in toppings.items() %}
+
+  <a href="{{ url_for(
+        'end',
+        size=size,
+        dough_id=dough_id,
+        topping_id=id
+    ) }}" class="card">
+
+    <div class="card-icon">
+      {% if id == 1 %}
+      🍖
+      {% elif id == 2 %}
+      🍄
+      {% elif id == 3 %}
+      🫒
+      {% elif id == 4 %}
+      🧀
+      {% elif id == 5 %}
+      🥓
+      {% else %}
+      ❓
+      {% endif %}
+    </div>
+
+    <h2>{{ item.name }}</h2>
+
+    <p class="price">
+      + R$ {{ "%.2f"|format(item.price) }}
+    </p>
+
+    <span class="card-button">Adicionar ingrediente</span>
+
+  </a>
+
+  {% endfor %}
+
+</div>
+
+<a href="{{ url_for('dough', size=size) }}" class="back-link">
+  ← Voltar
+</a>
+
+{% endblock %}

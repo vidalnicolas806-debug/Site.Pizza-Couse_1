@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Escolha sua pizza{% endblock %}
+
+{% block content %}
+
+<section class="intro">
+  <span class="tag">CARDÁPIO DIGITAL</span>
+
+  <h1>Qual será o tamanho da sua pizza?</h1>
+
+  <p>Escolha o tamanho ideal para matar sua fome!</p>
+</section>
+
+<div class="cards">
+
+  {% for id, size in sizes.items() %}
+
+  <a href="{{ url_for('dough', size=id) }}" class="card">
+
+    <div class="card-icon">🍕</div>
+
+    <h2>{{ size.name }}</h2>
+
+    <p class="price">R$ {{ "%.2f"|format(size.price) }}</p>
+
+    <span class="card-button">Escolher tamanho</span>
+
+  </a>
+
+  {% endfor %}
+
+</div>
+
+{% endblock %}

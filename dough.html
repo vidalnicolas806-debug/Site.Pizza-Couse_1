@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Escolha sua massa{% endblock %}
+
+{% block content %}
+
+<section class="intro">
+
+  <span class="tag">ETAPA 2 DE 3</span>
+
+  <h1>Qual massa você prefere?</h1>
+
+  <p>
+    Sua pizza {{ pizza.name }} está esperando
+    por uma massa deliciosa!
+  </p>
+
+</section>
+
+<div class="cards">
+
+  <!-- Massa tradicional -->
+  <a href="{{ url_for('toppings', size=size, dough_id=1) }}" class="card">
+
+    <div class="card-icon">🥖</div>
+
+    <h2>Massa tradicional</h2>
+
+    <p class="price">Sem custo adicional</p>
+
+    <span class="card-button">Escolher massa</span>
+
+  </a>
+
+
+  <!-- Massa com borda recheada -->
+  <a href="{{ url_for('toppings', size=size, dough_id=2) }}" class="card">
+
+    <div class="card-icon">🧀</div>
+
+    <h2>Borda recheada</h2>
+
+    <p class="price">+ R$ 8,00</p>
+
+    <span class="card-button">Escolher massa</span>
+
+  </a>
+
+
+    <!-- Massa com borda recheada -->
+   <a href="{{ url_for('toppings', size=size, dough_id=3) }}" class="card">
+
+    <div class="card-icon">🧑‍🍳</div>
+
+    <h2>À moda do chef</h2>
+
+    <p class="price">+ R$ 7,00</p>
+
+    <span class="card-button">Escolher massa</span>
+
+  </a>
+
+
+</div>
+
+<a href="{{ url_for('index') }}" class="back-link">
+  ← Voltar
+</a>
+
+{% endblock %}

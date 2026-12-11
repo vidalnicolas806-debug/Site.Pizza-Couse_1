@@ -1,32 +1,27 @@
 
-from flask import Flask, render_template, abort
+from flask import Flask, render_template, abort, request
 
 app = Flask(__name__)
 
 # Opções de tamanho
 SIZES = {
-    1: {"name": "Mini", "price": 10},
-    2: {"name": "Pequena", "price": 25},
-    3: {"name": "Média", "price": 35},
-    4: {"name": "Grande", "price": 45},
-    5: {"name": "Gigante", "price": 65}
+    1: {"name": "Pequena", "price": 25},
+    2: {"name": "Média", "price": 35},
+    3: {"name": "Grande", "price": 45},
 }
 
 # Opções de massa
 DOUGHS = {
     1: {"name": "Tradicional", "price": 0},
-    2: {"name": "Borda recheada", "price": 8},
-    3: {"name": "À moda do chef", "price": 7}
+    2: {"name": "Borda recheada", "price": 8}
 }
 
 # Opções de ingredientes
 TOPPINGS = {
-    1: {"name": "Calabresa", "price": 7},
-    2: {"name": "Champignon", "price": 5},
+    1: {"name": "Calabresa", "price": 4},
+    2: {"name": "Champignon", "price": 3},
     3: {"name": "Azeitona", "price": 2},
-    4: {"name": "Queijo", "price": 5},
-    5: {"name": "Bacon", "price": 6},
-    6: {"name": "Nada", "price": 0}
+    4: {"name": "Queijo extra", "price": 5}
 }
 
 
@@ -92,6 +87,31 @@ def end(size, dough_id, topping_id):
         total=total
     )
 
+# Cria uma rota que aceita requisições GET e POST
+@app.route("/contato", methods=["GET", "POST"])
+def contato():
+
+    # Verifica se o usuário enviou o formulário
+    if request.method == "POST":
+
+        # Recupera os dados enviados pelo formulário HTML
+        # Dica: esses nomes precisam corresponder aos atributos name dos campos
+        nome = request.form["nome"]
+        email = request.form["email"]
+        mensagem = request.form["mensagem"]
+
+        # Exibe uma página de confirmação
+        # Enviamos os dados recebidos para o template HTML
+        return render_template(
+            "formulario_enviado.html",
+            nome=nome,
+            email=email,
+            mensagem=mensagem
+        )
+
+    # Se a requisição não for POST, apresenta o formulário
+    # Explore: qual método HTTP é utilizado quando acessamos uma página normalmente?
+    return render_template("contato.html")
 
 if __name__ == "__main__":
     app.run(debug=True)

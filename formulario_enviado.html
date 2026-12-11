@@ -1,0 +1,65 @@
+<!-- Herda a estrutura principal do site, como cabeçalho, CSS e rodapé -->
+{% extends "base.html" %}
+
+<!-- Define o título exibido na aba do navegador -->
+{% block title %}Mensagem recebida!{% endblock %}
+
+<!-- Define o conteúdo que será inserido na estrutura base -->
+{% block content %}
+
+<section class="intro">
+    <!-- Pequeno identificador visual da página -->
+    <span class="tag">MENSAGEM RECEBIDA</span>
+
+    <!-- Exibe o nome recebido pelo Flask -->
+    <h1>Obrigado, {{ nome }}! 🍕</h1>
+
+    <p>
+        Recebemos sua mensagem com sucesso.
+        Confira abaixo os dados enviados.
+    </p>
+</section>
+
+<div class="contact-card">
+
+    <h2>Resumo do contato</h2>
+
+    <!-- Apresenta o nome informado no formulário -->
+    <div class="contact-info">
+        <strong>Nome:</strong>
+        <p>{{ nome }}</p>
+    </div>
+
+    <!-- ⭐ Apresenta o e-mail informado -->
+    <div class="contact-info">
+        <strong>E-mail:</strong>
+        <p>{{ email }}</p>
+    </div>
+
+    <!-- Apresenta a data informada -->
+    <div class="contact-info">
+        <strong>Data:</strong>
+        <p>{{ data }}</p>
+    </div>
+
+    <!-- Apresenta o telefone informado -->
+    <div class="contact-info">
+        <strong>Telefone:</strong>
+        <p>{{ telefone }}</p>
+    </div>
+
+    <!-- Apresenta a mensagem enviada pelo usuário -->
+    <div class="contact-info">
+        <strong>Mensagem:</strong>
+        <p class="message-text">{{ mensagem }}</p>
+    </div>
+
+    <!-- Link para retornar à página inicial -->
+    <a href="{{ url_for('index') }}" class="card-button">
+        Voltar para o início
+    </a>
+
+</div>
+
+<!-- Encerra o bloco de conteúdo do template -->
+{% endblock %}
